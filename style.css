@@ -64,7 +64,117 @@ main {
   font-weight: bold;
 }
 
+#nameSection,
+#welcomeText {
+  padding: 8px 16px;
+}
 
+#nameError {
+  color: #c62828;
+  margin: 4px 0 0;
+}
+
+#sellForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 480px;
+}
+
+#sellForm input,
+#sellForm select,
+#sellForm textarea,
+#sellForm button {
+  font-size: 1rem;
+  padding: 8px;
+}
+
+#sellForm button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#chatMessages {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.msg {
+  background: #e8e8e8;
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 80%;
+  align-self: flex-start;
+}
+
+.msg.mine {
+  background: #c8e6c9;
+  align-self: flex-end;
+}
+
+#chatForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 480px;
+}
+
+#chatForm input,
+#chatForm button {
+  font-size: 1rem;
+  padding: 8px;
+}
+
+#chatNote {
+  color: #c62828;
+}
+
+#formError {
+  color: #c62828;
+  margin: 4px 0;
+}
+
+.my-listing {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+}
+
+.my-listing h3,
+.my-listing p {
+  margin: 0;
+}
+
+.my-listing button,
+.my-listing input {
+  font-size: 1rem;
+  padding: 8px;
+}
+
+.delete-btn {
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+#profileNote {
+  color: #c62828;
+}
 
 @media (min-width: 600px) {
   #productGrid {

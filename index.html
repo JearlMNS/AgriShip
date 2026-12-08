@@ -15,7 +15,15 @@
       <a href="profile.html">My Profile</a>
     </nav>
   </header>
-
+  <section id="nameSection" hidden>
+    <form id="nameForm">
+      <label for="nameInput">Your display name</label>
+      <input type="text" id="nameInput" maxlength="30">
+      <button type="submit">Save name</button>
+      <p id="nameError" role="alert"></p>
+    </form> 
+  </section>
+  <p id="welcomeText"></p>
   <main>
     <h2>Fresh Produce</h2>
     <section id="productGrid" aria-label="Product listings"></section>
