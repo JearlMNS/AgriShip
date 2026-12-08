@@ -5,16 +5,16 @@
 As a user, I want to enter my display name, so that my listings and chats show who I am.
 
 - AC0.1: Given I open the app for the first time, when the page loads, then I am asked for my display name.
--AC0.2: Given I entered my name, when I come back later, then I am not asked again.
+- AC0.2: Given I entered my name, when I come back later, then I am not asked again.
 - AC0.3: Given I leave the name empty, when I submit, then I see an error and cannot continue.
 
 ## US1: Browse listings ##
 
 As a shopper, I want to see produce listings on the product page, so that I can compare what is available.
 
-- AC1.1: Given I open the product page, when it loads, then I see products in a card grid.
-- AC1.2: Given I look at a card, then I see its image, price, and available stock.
-- AC1.3: Given there are no listings, when the page loads, then I see "No products yet."
+- AC1.1<passed>: Given I open the product page, when it loads, then I see products in a card grid.
+- AC1.2<passed>: Given I look at a card, then I see its image, price, and available stock.
+- AC1.3<passed>: Given there are no listings, when the page loads, then I see "No products yet."
 
 ## US2: View product details
 
