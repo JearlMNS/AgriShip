@@ -34,7 +34,7 @@ const sampleProducts = [
     stock: 120,
     description: "Young and sweet, great for boiling or grilling.",
     location: "Bukidnon",
-    image: tileImage("🌽", "#FCEBB8"),
+    image: "image/corn.jpg",  
     sellerName: "Aling Rosa",
   },
   {
@@ -45,7 +45,7 @@ const sampleProducts = [
     stock: 40,
     description: "Ripe and fragrant, grown on a small family farm.",
     location: "Opol, Misamis Oriental",
-    image: tileImage("🍌", "#FBE7A1"),
+    image: "image/banna.jpg",
     sellerName: "Mang Tonyo",
   },
   {
@@ -56,7 +56,7 @@ const sampleProducts = [
     stock: 18,
     description: "Glossy and tender, perfect for tortang talong.",
     location: "Cagayan de Oro",
-    image: tileImage("🍆", "#E4D6EE"),
+    image: "image/egg.jpg",
     sellerName: "Kuya Jun",
   },
   {
