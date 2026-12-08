@@ -29,3 +29,34 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
 }
+
+.product-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  background: #ddd;
+}
+
+.product-card h3 {
+  margin: 8px 8px 4px;
+  font-size: 1rem;
+}
+
+.product-card p {
+  margin: 0 8px 8px;
+  font-size: 0.9rem;
+}
+
+.product-card p:first-of-type {
+  color: #2e7d32;
+  font-weight: bold;
+}
