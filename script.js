@@ -40,4 +40,33 @@ function loadData() {
 }
 
 loadData();
-console.log(products) 
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const emptyMessage = document.getElementById("emptyMessage");
+  grid.innerHTML = "";
+  emptyMessage.hidden = products.length > 0;
+
+  products.forEach(function (product) {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.dataset.id = product.id;
+
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.name;
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = "₱" + product.price + " per " + product.unit;
+
+    const stock = document.createElement("p");
+    stock.textContent = product.stock > 0 ? "Stock: " + product.stock : "Sold out";
+
+    card.append(img, name, price, stock);
+    grid.appendChild(card);
+  });
+}
+
+renderProducts();
