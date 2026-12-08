@@ -1,22 +1,42 @@
-* { box-sizing: border-box; }
+/* ---------- Colors (the missing piece) ---------- */
+:root {
+  --green: #2e7d32;
+  --green-dark: #1f5a23;
+  --green-soft: #e3f1df;
+  --cream: #fffaf0;
+  --cream-card: #ffffff;
+  --orange: #f59e0b;
+  --orange-soft: #fff0cc;
+  --danger: #c62828;
+  --text: #222;
+  --muted: #555;
+  --bg: #f4f7f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
 
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background: #f4f7f2;
-  color: #222;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
 }
 
-header { background: #2e7d32; color: white; padding: 12px 16px; }
-nav a { color: white; margin-right: 12px; }
+img {
+  max-width: 100%;
+}
 
-<<<<<<< Updated upstream
 /* ---------- Header ---------- */
 header {
   position: sticky;
   top: 0;
   z-index: 5;
-  box-shadow: 0 2px 12px rgba(31, 68, 48, 0.3);
   background: var(--green);
   color: var(--cream);
   padding: 14px 20px;
@@ -26,11 +46,24 @@ header {
   justify-content: space-between;
   gap: 10px;
   border-bottom: 4px solid var(--orange);
+  box-shadow: 0 2px 12px rgba(31, 68, 48, 0.3);
 }
-header h1 { margin: 0; font-size: 1.6rem; color: var(--cream); letter-spacing: 0.5px; }
-header h1::before { content: "🌱 "; }
-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--cream);
+  letter-spacing: 0.5px;
+}
+header h1::before {
+  content: "🌱 ";
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 nav a {
+  position: relative;
   color: var(--cream);
   text-decoration: none;
   padding: 6px 14px;
@@ -38,37 +71,159 @@ nav a {
   font-weight: 600;
   transition: background 0.2s;
 }
-nav a:hover, nav a:focus-visible { background: var(--green-dark); outline: 2px solid var(--orange); }
-=======
-main { padding: 16px; max-width: 1100px; margin: 0 auto; }
->>>>>>> Stashed changes
+nav a:hover,
+nav a:focus-visible {
+  background: var(--green-dark);
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+nav a:hover::after {
+  transform: scaleX(1);
+}
 
+main {
+  padding: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+main > h2,
+.section-title {
+  margin: 8px 0 16px;
+  color: var(--green-dark);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 28px 20px;
+  background: linear-gradient(135deg, var(--green-soft), var(--cream) 70%);
+}
+.hero h2 {
+  margin: 0 0 6px;
+  color: var(--green-dark);
+  font-size: 1.4rem;
+}
+.hero p {
+  margin: 0 auto;
+  max-width: 520px;
+  color: var(--muted);
+}
+.hero h2,
+.hero p {
+  position: relative;
+  z-index: 1;
+}
+.hero::before,
+.hero::after {
+  position: absolute;
+  font-size: 2.4rem;
+  opacity: 0.55;
+}
+.hero::before {
+  content: "🍅";
+  left: 6%;
+  top: 18%;
+}
+.hero::after {
+  content: "🥕";
+  right: 7%;
+  bottom: 14%;
+}
+
+/* ---------- Name form ---------- */
+#nameSection {
+  padding: 12px 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+#welcomeText {
+  padding: 8px 16px;
+  margin: 0 auto;
+  max-width: 1100px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+#welcomeText:empty {
+  display: none;
+}
+#nameForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#nameError {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+}
+
+/* ---------- Product grid and cards ---------- */
 #productGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
 }
-
 .product-card {
   position: relative;
-  background: white;
+  background: var(--cream-card);
   border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   overflow: hidden;
   cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
-.product-card img { width: 100%; height: 120px; object-fit: cover; display: block; background: #ddd; }
-.product-card h3 { margin: 8px 8px 4px; font-size: 1rem; }
-.product-card p { margin: 0 8px 8px; font-size: 0.9rem; }
-.product-card p:first-of-type { color: #2e7d32; font-weight: bold; }
+.product-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transform: translateY(-3px);
+}
+.product-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  background: #ddd;
+  transition: transform 0.4s ease;
+}
+.product-card:hover img {
+  transform: scale(1.08);
+}
+.product-card h3 {
+  margin: 8px 8px 4px;
+  font-size: 1rem;
+}
+.product-card p {
+  margin: 0 8px 8px;
+  font-size: 0.9rem;
+}
+.product-card p:first-of-type {
+  color: var(--green);
+  font-weight: bold;
+}
 .product-card .card-description {
-  color: #555;
+  color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.product-card.sold-out img { filter: grayscale(1); opacity: 0.6; }
+.product-card.sold-out img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
 
 .sold-out-badge {
   position: absolute;
@@ -84,34 +239,135 @@ main { padding: 16px; max-width: 1100px; margin: 0 auto; }
   pointer-events: none;
 }
 
-#nameSection, #welcomeText { padding: 8px 16px; }
-#nameForm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-#nameForm input, #nameForm button { font-size: 1rem; padding: 8px; }
-#nameForm button, #chatButton, #chatForm button, .stock-btn {
-  background: #2e7d32; color: white; border: none; border-radius: 6px; cursor: pointer;
+/* ---------- Forms (sell, chat, name) ---------- */
+#sellForm,
+#chatForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 480px;
 }
-#nameError { color: #c62828; margin: 4px 0 0; flex-basis: 100%; }
+#sellForm label,
+#chatForm label,
+#nameForm label {
+  font-weight: 600;
+  margin-top: 6px;
+}
 
-#sellForm, #chatForm { display: flex; flex-direction: column; gap: 6px; max-width: 480px; }
-#sellForm input, #sellForm select, #sellForm textarea, #sellForm button,
-#chatForm input, #chatForm button { font-size: 1rem; padding: 8px; }
-#sellForm button { background: #2e7d32; color: white; border: none; border-radius: 6px; cursor: pointer; }
-#formError, #chatNote, #profileNote { color: #c62828; margin: 4px 0; }
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.25);
+}
+input:disabled {
+  background: #eee;
+  cursor: not-allowed;
+}
 
+button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+#nameForm button,
+#sellForm button,
+#chatForm button,
+#chatButton,
+.stock-btn {
+  background: var(--green);
+  color: white;
+}
+.delete-btn {
+  background: var(--danger);
+  color: white;
+}
+button:disabled {
+  background: #999;
+  color: white;
+  cursor: not-allowed;
+}
+#chatButton:disabled,
+#chatForm button:disabled,
+#sellForm button:disabled,
+#nameForm button:disabled,
+.stock-btn:disabled {
+  background: #999;
+  color: white;
+  cursor: not-allowed;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(46, 94, 62, 0.3);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+#formError,
+#nameError,
+#chatNote,
+#profileNote {
+  color: var(--danger);
+  margin: 4px 0;
+  min-height: 1em;
+}
+
+/* ---------- Chat ---------- */
+#chatSeller {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
 #chatMessages {
   list-style: none;
   padding: 0;
+  margin: 0 0 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   max-height: 50vh;
   overflow-y: auto;
 }
-.msg { background: #e8e8e8; padding: 8px 12px; border-radius: 12px; max-width: 80%; align-self: flex-start; }
-.msg.mine { background: #c8e6c9; align-self: flex-end; }
+.msg {
+  background: #e8e8e8;
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 80%;
+  align-self: flex-start;
+  word-wrap: break-word;
+}
+.msg.mine {
+  background: #c8e6c9;
+  align-self: flex-end;
+}
 
+/* ---------- Profile ---------- */
 .my-listing {
-  background: white;
+  background: var(--cream-card);
   border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   padding: 12px;
@@ -121,20 +377,27 @@ main { padding: 16px; max-width: 1100px; margin: 0 auto; }
   gap: 8px;
   max-width: 480px;
 }
-.my-listing h3, .my-listing p { margin: 0; }
-.my-listing button, .my-listing input { font-size: 1rem; padding: 8px; }
-.delete-btn { background: #c62828; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.my-listing h3,
+.my-listing p {
+  margin: 0;
+}
+.my-listing a {
+  color: var(--green-dark);
+  font-weight: 600;
+}
 
+/* ---------- Popup ---------- */
 .modal {
   position: fixed;
   inset: 0;
+  z-index: 20;
   background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
 }
-.modal[hidden], button[hidden] { display: none; }
+
 .modal-content {
   position: relative;
   background: white;
@@ -145,79 +408,489 @@ main { padding: 16px; max-width: 1100px; margin: 0 auto; }
   max-height: 90vh;
   overflow-y: auto;
 }
-.modal-content img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
-.modal-content button:not(.modal-close) { font-size: 1rem; padding: 8px 12px; }
-#chatButton:disabled { background: #999; cursor: not-allowed; }
-.modal-close { position: absolute; top: 8px; right: 8px; font-size: 1.5rem; cursor: pointer; }
 
-@media (min-width: 600px) {
-  #productGrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-  .product-card img { height: 160px; }
+.modal-content img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
 }
-<<<<<<< Updated upstream
-@media (min-width: 1000px) { main { padding: 28px 24px 48px; } }
+.modal-content h2 {
+  margin: 12px 0 8px;
+  color: var(--green-dark);
+}
+.modal-content p {
+  margin: 4px 0;
+}
+.modal-content button:not(.modal-close) {
+  margin: 12px 8px 0 0;
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 4px 10px;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+}
 
-/* ================= Animations ================= */
-@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
-@keyframes popIn { from { opacity: 0; transform: scale(0.88) translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-@keyframes flash { 0% { background: var(--orange-soft); box-shadow: 0 0 0 4px var(--orange); } 100% { background: var(--cream-card); } }
-@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.modal-close:hover:not(:disabled) {
+  transform: rotate(90deg);
+}
 
-body { animation: fadeIn 0.4s ease; }
-header { animation: slideDown 0.5s ease; }
-main > h2, .section-title { animation: fadeUp 0.5s ease 0.1s backwards; }
+/* ---------- Sell page polish ---------- */
+#sellForm {
+  background: var(--cream-card);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  gap: 4px;
+}
+#sellForm label {
+  margin-top: 12px;
+}
+#sellForm label:first-child {
+  margin-top: 0;
+}
+#sellForm input,
+#sellForm select,
+#sellForm textarea {
+  width: 100%;
+}
+#sellForm textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+#sellForm input[type="file"] {
+  padding: 6px;
+  background: var(--green-soft);
+}
+#sellForm input[type="file"]::file-selector-button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+#sellForm button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  font-weight: bold;
+}
 
-/* Hero with floating produce */
+/* ---------- Polish A: cards and headings ---------- */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 6px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+#welcomeText::before {
+  content: "👋 ";
+}
+.product-card {
+  border: 1px solid #e3eadf;
+}
+.product-card:hover {
+  border-color: var(--green);
+}
+.product-card p:first-of-type {
+  font-size: 1.1rem;
+}
+.product-card p:last-of-type {
+  display: inline-block;
+  margin: 0 8px 12px;
+  padding: 2px 10px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.product-card.sold-out p:last-of-type {
+  background: #e6e6e6;
+  color: #666;
+}
+/* ---------- Polish B: hero and page layouts ---------- */
 .hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--green-soft), var(--cream) 70%);
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(245, 158, 11, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(46, 125, 50, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(135deg, var(--green-soft), var(--cream));
+}
+main:has(#sellForm),
+main:has(#chatForm) {
+  max-width: 640px;
+}
+#sellForm,
+#chatForm {
+  max-width: 100%;
+}
+#sellForm {
+  border-top: 4px solid var(--orange);
+}
+#sellForm button:hover:not(:disabled),
+#chatForm button:hover:not(:disabled),
+#nameForm button:hover:not(:disabled),
+#chatButton:hover:not(:disabled),
+.stock-btn:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+#chatMessages {
+  background: var(--cream-card);
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 120px;
+}
+/* ---------- Polish C: profile ---------- */
+/* ---------- Polish E: bigger greeting and less empty space ---------- */
+body {
+  background:
+    radial-gradient(circle at 0% 30%, rgba(46, 125, 50, 0.1), transparent 35%),
+    radial-gradient(
+      circle at 100% 70%,
+      rgba(245, 158, 11, 0.12),
+      transparent 35%
+    ),
+    var(--bg);
+  background-attachment: fixed;
+}
+#welcomeText,
+#nameSection {
+  max-width: 1280px;
+}
+#welcomeText {
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  font-weight: bold;
+  color: var(--green-dark);
+  margin: 20px auto 0;
+  padding: 0 16px;
+}
+#welcomeText::after {
+  content: "What would you like to do today?";
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+.hero {
+  padding: 30px 20px;
+}
+main:has(#productGrid) {
+  max-width: 1280px;
+  padding-top: 8px;
+}
+main > h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 6px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+main:has(#sellForm) {
+  max-width: 720px;
+}
+#sellForm::before {
+  content: "🌾 Tell shoppers about your harvest";
+  display: block;
+  margin: -16px -16px 8px;
+  padding: 12px 16px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-radius: 8px 8px 0 0;
+}
+
+/* ---------- Polish F: profile cards ---------- */
+main:has(#myListings) {
+  max-width: 1100px;
+}
+#myListings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+.my-listing {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  gap: 8px 14px;
+  align-items: start;
+  max-width: none;
+  margin-bottom: 0;
+  padding: 16px;
+  border-top: 4px solid var(--green);
+}
+.listing-thumb {
+  grid-row: span 2;
+  width: 100%;
+  height: 100%;
+  min-height: 88px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #ddd;
+}
+.my-listing h3 {
+  grid-column: 2 / 4;
+  align-self: end;
+  font-size: 1.25rem;
+  color: var(--green-dark);
+}
+.my-listing p {
+  grid-column: 2 / 4;
+  font-size: 1rem;
+}
+.my-listing label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.my-listing label input {
+  flex: 1;
+  min-width: 0;
+}
+.my-listing .stock-btn {
+  grid-column: 1 / 3;
+}
+.my-listing .delete-btn {
+  grid-column: 3;
+}
+.my-listing a {
+  grid-column: 1 / -1;
+  display: block;
+  padding: 8px 12px;
+  background: var(--green-soft);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.my-listing a:hover {
+  background: var(--orange-soft);
+}
+.my-listing label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.my-listing label input {
+  flex: 1;
+  min-width: 0;
+}
+.my-listing button {
+  flex: 1 1 130px;
+}
+/* ---------- Polish D: popup ---------- */
+#modalPrice {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--green);
+}
+#modalLocation,
+#modalSeller {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+#modalDescription {
+  margin: 10px 0;
+}
+#chatButton,
+#modalDelete {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 12px;
+  font-weight: bold;
+}
+.modal-content {
+  border-top: 5px solid var(--orange);
+}
+/* ---------- Bigger screens ---------- */
+@media (min-width: 600px) {
+  #productGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .product-card img {
+    height: 160px;
+  }
+}
+@media (min-width: 1000px) {
+  main {
+    padding: 28px 24px 48px;
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+@keyframes flash {
+  0% {
+    background: var(--orange-soft);
+    box-shadow: 0 0 0 4px var(--orange);
+  }
+  100% {
+    background: var(--cream-card);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+body {
+  animation: fadeIn 0.4s ease;
+}
+header {
+  animation: slideDown 0.5s ease;
+}
+main > h2,
+.section-title {
+  animation: fadeUp 0.5s ease 0.1s backwards;
+}
+.hero {
   animation: fadeUp 0.6s ease backwards;
 }
-.hero h2, .hero p { position: relative; z-index: 1; }
-.hero::before, .hero::after { position: absolute; font-size: 2.4rem; opacity: 0.55; animation: float 5s ease-in-out infinite; }
-.hero::before { content: "🍅"; left: 6%; top: 18%; }
-.hero::after { content: "🥕"; right: 7%; bottom: 14%; animation-delay: 1.5s; }
-
-/* Cards: staggered entrance, image zoom on hover */
-.product-card { animation: fadeUp 0.5s ease backwards; animation-delay: calc(var(--i, 0) * 70ms); }
-.product-card img { transition: transform 0.4s ease; }
-.product-card:hover img { transform: scale(1.08); }
-.product-card { overflow: hidden; }
-.sold-out-badge { animation: pulse 2.2s ease-in-out infinite; }
-
-/* Popup */
-.modal:not([hidden]) { animation: fadeIn 0.2s ease; }
-.modal:not([hidden]) .modal-content { animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
-
-/* Buttons */
-button { transition: background 0.2s, transform 0.15s, box-shadow 0.2s; }
-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(46, 94, 62, 0.3); }
-.modal-close:hover { transform: rotate(90deg); }
-nav a { position: relative; }
-nav a::after {
-  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px;
-  background: var(--orange); transform: scaleX(0); transition: transform 0.25s ease;
+.hero::before,
+.hero::after {
+  animation: float 5s ease-in-out infinite;
 }
-nav a:hover::after { transform: scaleX(1); }
-
-/* Forms, errors, chat, profile */
-#sellForm, #chatForm, #nameSection { animation: fadeUp 0.5s ease backwards; }
-input, select, textarea { transition: border-color 0.2s, box-shadow 0.2s; }
-#formError:not(:empty), #nameError:not(:empty), #chatNote:not(:empty), #profileNote:not(:empty) { animation: shake 0.35s ease; }
-.msg { animation: msgIn 0.25s ease; }
-.my-listing { animation: fadeUp 0.5s ease backwards; animation-delay: calc(var(--i, 0) * 80ms); }
-.my-listing.flash { animation: flash 1.2s ease; }
+.hero::after {
+  animation-delay: 1.5s;
+}
+.product-card {
+  animation: fadeUp 0.5s ease backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.sold-out-badge {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+.modal:not([hidden]) {
+  animation: fadeIn 0.2s ease;
+}
+.modal:not([hidden]) .modal-content {
+  animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+#sellForm,
+#chatForm,
+#nameSection {
+  animation: fadeUp 0.5s ease backwards;
+}
+#formError:not(:empty),
+#nameError:not(:empty),
+#chatNote:not(:empty),
+#profileNote:not(:empty) {
+  animation: shake 0.35s ease;
+}
+.msg:last-child {
+  animation: msgIn 0.25s ease;
+}
+.my-listing {
+  animation: fadeUp 0.5s ease backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.my-listing.flash {
+  animation: flash 1.2s ease;
+}
 
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-                                                                              }
-=======
-@media (min-width: 1000px) { main { padding: 24px; } }
->>>>>>> Stashed changes
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
