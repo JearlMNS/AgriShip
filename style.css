@@ -30,6 +30,10 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--green-
 
 /* ---------- Header ---------- */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 2px 12px rgba(31, 68, 48, 0.3);
   background: var(--green);
   color: var(--cream);
   padding: 14px 20px;
@@ -269,3 +273,65 @@ button[hidden] { display: none; }
   .hero h2 { font-size: 2.1rem; }
 }
 @media (min-width: 1000px) { main { padding: 28px 24px 48px; } }
+
+/* ================= Animations ================= */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.88) translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes flash { 0% { background: var(--orange-soft); box-shadow: 0 0 0 4px var(--orange); } 100% { background: var(--cream-card); } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+body { animation: fadeIn 0.4s ease; }
+header { animation: slideDown 0.5s ease; }
+main > h2, .section-title { animation: fadeUp 0.5s ease 0.1s backwards; }
+
+/* Hero with floating produce */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--green-soft), var(--cream) 70%);
+  animation: fadeUp 0.6s ease backwards;
+}
+.hero h2, .hero p { position: relative; z-index: 1; }
+.hero::before, .hero::after { position: absolute; font-size: 2.4rem; opacity: 0.55; animation: float 5s ease-in-out infinite; }
+.hero::before { content: "🍅"; left: 6%; top: 18%; }
+.hero::after { content: "🥕"; right: 7%; bottom: 14%; animation-delay: 1.5s; }
+
+/* Cards: staggered entrance, image zoom on hover */
+.product-card { animation: fadeUp 0.5s ease backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.product-card img { transition: transform 0.4s ease; }
+.product-card:hover img { transform: scale(1.08); }
+.product-card { overflow: hidden; }
+.sold-out-badge { animation: pulse 2.2s ease-in-out infinite; }
+
+/* Popup */
+.modal:not([hidden]) { animation: fadeIn 0.2s ease; }
+.modal:not([hidden]) .modal-content { animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+
+/* Buttons */
+button { transition: background 0.2s, transform 0.15s, box-shadow 0.2s; }
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(46, 94, 62, 0.3); }
+.modal-close:hover { transform: rotate(90deg); }
+nav a { position: relative; }
+nav a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px;
+  background: var(--orange); transform: scaleX(0); transition: transform 0.25s ease;
+}
+nav a:hover::after { transform: scaleX(1); }
+
+/* Forms, errors, chat, profile */
+#sellForm, #chatForm, #nameSection { animation: fadeUp 0.5s ease backwards; }
+input, select, textarea { transition: border-color 0.2s, box-shadow 0.2s; }
+#formError:not(:empty), #nameError:not(:empty), #chatNote:not(:empty), #profileNote:not(:empty) { animation: shake 0.35s ease; }
+.msg { animation: msgIn 0.25s ease; }
+.my-listing { animation: fadeUp 0.5s ease backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+.my-listing.flash { animation: flash 1.2s ease; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+                                                                              }
