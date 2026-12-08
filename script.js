@@ -11,8 +11,6 @@ const sampleProduct = {
   sellerName: "Mang Tonyo",
 };
 
-let products = [sampleProduct];
-
 const sampleMessage = {
   id: 1,
   productId: 1,
@@ -22,23 +20,61 @@ const sampleMessage = {
   time: "2026-12-08 10:30",
 };
 
+let products = [sampleProduct];
 let messages = [sampleMessage];
 
+// Returns true if saved, false if the browser storage is full or blocked.
 function saveData() {
-  localStorage.setItem("products", JSON.stringify(products));
-  localStorage.setItem("messages", JSON.stringify(messages));
+  try {
+    localStorage.setItem("products", JSON.stringify(products));
+    localStorage.setItem("messages", JSON.stringify(messages));
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 function loadData() {
-  const savedProducts = localStorage.getItem("products");
-  const savedMessages = localStorage.getItem("messages");
-  if (savedProducts) products = JSON.parse(savedProducts);
-  if (savedMessages) messages = JSON.parse(savedMessages);
+  try {
+    const savedProducts = localStorage.getItem("products");
+    const savedMessages = localStorage.getItem("messages");
+    if (savedProducts) products = JSON.parse(savedProducts);
+    if (savedMessages) messages = JSON.parse(savedMessages);
+  } catch (e) {
+    // corrupted data: fall back to the sample data
+  }
 }
 
 loadData();
 
-// ---------- PRODUCT PAGE ----------
+// ---------- DISPLAY NAME (US0) ----------
+function getUserName() {
+  return localStorage.getItem("userName");
+}
+
+function showNameState() {
+  if (!document.getElementById("nameSection")) return;
+  const name = getUserName();
+  document.getElementById("nameSection").hidden = name !== null;
+  document.getElementById("welcomeText").textContent = name ? "Hi, " + name : "";
+}
+
+document.getElementById("nameForm")?.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = document.getElementById("nameInput").value.trim();
+  if (name === "") {
+    document.getElementById("nameError").textContent = "Please enter your name.";
+    return;
+  }
+  localStorage.setItem("userName", name);
+  document.getElementById("nameError").textContent = "";
+  showNameState();
+  renderProducts();
+});
+
+showNameState();
+
+// ---------- PRODUCT PAGE (US1) ----------
 function renderProducts() {
   const grid = document.getElementById("productGrid");
   const emptyMessage = document.getElementById("emptyMessage");
@@ -87,12 +123,13 @@ function renderProducts() {
 
 renderProducts();
 
-// ---------- POPUP ----------
+// ---------- POPUP (US2, US5) ----------
+let lastFocused = null;
+
 function openModal(productId) {
-  const product = products.find(function (p) {
-    return p.id === productId;
-  });
+  const product = products.find(function (p) { return p.id === productId; });
   if (!product) return;
+  lastFocused = document.activeElement;
 
   document.getElementById("modalImage").src = product.image;
   document.getElementById("modalImage").alt = product.name;
@@ -105,11 +142,17 @@ function openModal(productId) {
   document.getElementById("modalLocation").textContent = "Location: " + product.location;
   document.getElementById("modalSeller").textContent = "Seller: " + product.sellerName;
 
+  const isOwner = getUserName() !== null && product.sellerName === getUserName();
+
   const chatButton = document.getElementById("chatButton");
   chatButton.disabled = product.stock === 0;
   chatButton.textContent = product.stock === 0 ? "Sold out" : "Chat with seller";
   chatButton.dataset.id = product.id;
-  chatButton.hidden = product.sellerName === getUserName();
+  chatButton.hidden = isOwner; // AC3.4
+
+  const deleteButton = document.getElementById("modalDelete");
+  deleteButton.dataset.id = product.id;
+  deleteButton.hidden = !isOwner; // AC5.1
 
   document.getElementById("productModal").hidden = false;
   document.getElementById("closeModal").focus();
@@ -117,7 +160,9 @@ function openModal(productId) {
 
 function closeModal() {
   const modal = document.getElementById("productModal");
-  if (modal) modal.hidden = true;
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  if (lastFocused) lastFocused.focus();
 }
 
 document.getElementById("productGrid")?.addEventListener("click", function (event) {
@@ -140,44 +185,30 @@ document.getElementById("productModal")?.addEventListener("click", function (eve
 });
 
 document.getElementById("chatButton")?.addEventListener("click", function (event) {
+  if (event.currentTarget.disabled) return;
+  if (getUserName() === null) {
+    closeModal();
+    document.getElementById("nameInput")?.focus();
+    return;
+  }
   window.location.href = "chat.html?product=" + event.currentTarget.dataset.id;
 });
 
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") closeModal();
+document.getElementById("modalDelete")?.addEventListener("click", function (event) {
+  const id = Number(event.currentTarget.dataset.id);
+  if (!confirm("Delete this listing?")) return; // AC5.3: cancel keeps it
+  products = products.filter(function (p) { return p.id !== id; });
+  messages = messages.filter(function (m) { return m.productId !== id; });
+  saveData();
+  closeModal();
+  renderProducts();
 });
 
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") closeModal();
 });
 
-// ---------- DISPLAY NAME ----------
-function getUserName() {
-  return localStorage.getItem("userName");
-}
-
-function showNameState() {
-  if (!document.getElementById("nameSection")) return;
-  const name = getUserName();
-  document.getElementById("nameSection").hidden = name !== null;
-  document.getElementById("welcomeText").textContent = name ? "Hi, " + name : "";
-}
-
-document.getElementById("nameForm")?.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const name = document.getElementById("nameInput").value.trim();
-  if (name === "") {
-    document.getElementById("nameError").textContent = "Please enter your name.";
-    return;
-  }
-  localStorage.setItem("userName", name);
-  document.getElementById("nameError").textContent = "";
-  showNameState();
-});
-
-showNameState();
-
-// ---------- SELL FORM ----------
+// ---------- SELL FORM (US4) ----------
 function validateSellForm() {
   const name = document.getElementById("productName").value.trim();
   const price = Number(document.getElementById("productPrice").value);
@@ -198,23 +229,30 @@ function validateSellForm() {
 }
 
 function readImage(file) {
-  return new Promise(function (resolve) {
+  return new Promise(function (resolve, reject) {
     const reader = new FileReader();
     reader.onload = function () { resolve(reader.result); };
+    reader.onerror = function () { reject(reader.error); };
     reader.readAsDataURL(file);
   });
 }
 
 document.getElementById("sellForm")?.addEventListener("submit", async function (event) {
   event.preventDefault();
+  const error = document.getElementById("formError");
   const message = validateSellForm();
-  document.getElementById("formError").textContent = message;
+  error.textContent = message;
   if (message !== "") return;
 
-  const file = document.getElementById("productImage").files[0];
-  const image = await readImage(file);
+  let image;
+  try {
+    image = await readImage(document.getElementById("productImage").files[0]);
+  } catch (e) {
+    error.textContent = "Could not read the photo. Please try another one.";
+    return;
+  }
 
-  products.push({
+  const newProduct = {
     id: Date.now(),
     name: document.getElementById("productName").value.trim(),
     price: Number(document.getElementById("productPrice").value),
@@ -224,12 +262,18 @@ document.getElementById("sellForm")?.addEventListener("submit", async function (
     location: document.getElementById("productLocation").value.trim(),
     image: image,
     sellerName: getUserName(),
-  });
-  saveData();
+  };
+  products.push(newProduct);
+
+  if (!saveData()) {
+    products.pop();
+    error.textContent = "Could not save: browser storage is full. Try a smaller photo.";
+    return;
+  }
   window.location.href = "index.html";
 });
 
-// ---------- PROFILE ----------
+// ---------- PROFILE (US5, US6, US7) ----------
 function getChatIds(productId) {
   const ids = [];
   messages.forEach(function (m) {
@@ -240,7 +284,7 @@ function getChatIds(productId) {
   return ids;
 }
 
-function renderProfile() {
+function renderProfile(keepNote) {
   const box = document.getElementById("myListings");
   if (!box) return;
   const me = getUserName();
@@ -252,7 +296,7 @@ function renderProfile() {
     return;
   }
   const mine = products.filter(function (p) { return p.sellerName === me; });
-  note.textContent = mine.length === 0 ? "You have not posted anything yet." : "";
+  if (!keepNote) note.textContent = mine.length === 0 ? "You have not posted anything yet." : "";
 
   mine.forEach(function (p) {
     const chats = getChatIds(p.id);
@@ -263,7 +307,9 @@ function renderProfile() {
     const title = document.createElement("h3");
     title.textContent = p.name;
     const info = document.createElement("p");
-    info.textContent = "Stock: " + p.stock + " | Chats: " + chats.length;
+    info.textContent =
+      (p.stock > 0 ? "Stock: " + p.stock : "Sold out (Stock: 0)") +
+      " | Chats: " + chats.length;
 
     const stockLabel = document.createElement("label");
     stockLabel.textContent = "New stock for " + p.name + " ";
@@ -318,11 +364,12 @@ document.getElementById("myListings")?.addEventListener("click", function (event
     }
     products.find(function (p) { return p.id === id; }).stock = newStock;
     saveData();
+    note.textContent = "";
     renderProfile();
   }
 });
 
-// ---------- CHAT ----------
+// ---------- CHAT (US3) ----------
 const chatParams = new URLSearchParams(window.location.search);
 const chatProductId = Number(chatParams.get("product"));
 const chatProduct = products.find(function (p) { return p.id === chatProductId; });
@@ -335,9 +382,11 @@ function renderChat() {
   document.getElementById("chatTitle").textContent =
     chatProduct ? "Chat about: " + chatProduct.name : "Product not found";
   note.textContent = "";
-  if (getUserName() === null) note.textContent = "Please set your display name on the Products page first.";
-  else if (chatProduct && chatProduct.sellerName === getUserName() && !chatParams.get("chat"))
+  if (getUserName() === null) {
+    note.textContent = "Please set your display name on the Products page first.";
+  } else if (chatProduct && chatProduct.sellerName === getUserName() && !chatParams.get("chat")) {
     note.textContent = "This is your own listing. Open buyer chats from your profile.";
+  }
 
   list.innerHTML = "";
   messages.filter(function (m) { return m.chatId === chatId; }).forEach(function (m) {
@@ -346,13 +395,14 @@ function renderChat() {
     item.textContent = m.sender + ": " + m.text;
     list.appendChild(item);
   });
+  list.scrollTop = list.scrollHeight;
 }
 
 document.getElementById("chatForm")?.addEventListener("submit", function (event) {
   event.preventDefault();
   const input = document.getElementById("chatInput");
   const text = input.value.trim();
-  if (text === "" || !chatProduct || getUserName() === null) return;
+  if (text === "" || !chatProduct || getUserName() === null) return; // AC3.3
   if (document.getElementById("chatNote").textContent !== "") return;
   messages.push({
     id: Date.now(), productId: chatProductId, chatId: chatId,
