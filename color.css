@@ -1,0 +1,248 @@
+/* ===========================================================
+   AgriShip — color-only theme (Butter / Cherry / Olive / Oat)
+   Load AFTER your original stylesheet.
+   Changes colors only: no layout, spacing, grid or sizing.
+   =========================================================== */
+
+:root {
+  --butter: #ffedab;
+  --cherry: #75070c;
+  --olive: #4f6815;
+  --oat: #f0e6da;
+
+  --ink: #2b1a14;
+  --ink-soft: #6b5a4e;
+  --olive-deep: #3d5110;
+  --cherry-deep: #590508;
+  --card: #fffdf6;
+  --line: #e4d6c5;
+}
+
+/* ---------- Page ---------- */
+body {
+  background: var(--oat);
+  color: var(--ink);
+}
+
+a {
+  color: var(--cherry);
+}
+
+/* ---------- Navbar ---------- */
+nav,
+header,
+.navbar,
+.nav {
+  background: var(--olive);
+  color: var(--butter);
+  border-bottom-color: var(--cherry);
+}
+
+/* logo: butter on olive (cherry on olive is hard to read) */
+nav h1,
+header h1,
+.logo,
+.brand,
+.navbar h1,
+.nav h1,
+nav .logo,
+header .logo {
+  color: var(--butter);
+}
+
+nav a,
+header a,
+.navbar a,
+.nav a {
+  color: var(--butter);
+}
+
+nav a:hover,
+header a:hover,
+.navbar a:hover,
+.nav a:hover {
+  color: #fff;
+  background-color: rgba(255, 237, 171, 0.16);
+}
+
+/* ---------- Hero banner ---------- */
+.hero,
+.banner {
+  background: var(--butter);
+  color: var(--olive-deep);
+}
+.hero h1,
+.hero h2,
+.banner h1,
+.banner h2 {
+  color: var(--cherry);
+}
+.hero p,
+.banner p {
+  color: var(--olive-deep);
+}
+
+/* ---------- Headings ---------- */
+h1,
+h2,
+h3 {
+  color: var(--cherry);
+}
+
+/* the little underline beneath section titles */
+h1::after,
+h2::after,
+.section-title::after {
+  background-color: var(--olive);
+}
+
+/* ---------- Cards ---------- */
+.card,
+.product,
+.product-card,
+.listing {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.card h3,
+.product h3,
+.product-card h3,
+.listing h3,
+.product-name,
+.card-title {
+  color: var(--ink);
+}
+
+.card p,
+.product p,
+.product-card p,
+.listing p,
+.description {
+  color: var(--ink-soft);
+}
+
+.price {
+  color: var(--cherry);
+}
+
+/* stock pill */
+.stock,
+.badge-stock {
+  background: var(--butter);
+  color: var(--olive-deep);
+  border-color: rgba(79, 104, 21, 0.3);
+}
+
+/* sold out */
+.sold-out::after,
+.sold-out-label,
+.sold-out-overlay {
+  background: rgba(117, 7, 12, 0.72);
+  color: var(--butter);
+}
+
+/* ---------- Buttons ---------- */
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+  background: var(--olive);
+  color: var(--butter);
+  border-color: var(--olive);
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  color: var(--butter);
+}
+
+/* ---------- Forms ---------- */
+form,
+.form-card {
+  background: var(--card);
+  border-color: var(--line);
+  border-top-color: var(--cherry);
+}
+
+/* the "Tell shoppers about your harvest" strip */
+.form-header,
+.form-card-header,
+form > h2,
+form > h3 {
+  background: var(--butter);
+  color: var(--olive-deep);
+}
+
+label {
+  color: var(--ink);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+select,
+textarea {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--olive);
+  box-shadow: 0 0 0 3px rgba(79, 104, 21, 0.2);
+}
+
+input[type="file"] {
+  background: #fff6d3;
+  border-color: var(--olive);
+  color: var(--ink-soft);
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--olive);
+  color: var(--butter);
+  border: none;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+  background: var(--cherry);
+}
+
+/* ---------- Profile / messages ---------- */
+.empty,
+.empty-state,
+.no-listings,
+.error {
+  color: var(--cherry);
+}
+.success {
+  color: var(--olive);
+}
+
+/* ---------- Visible keyboard focus ---------- */
+:focus-visible {
+  outline: 3px solid var(--cherry);
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive safety (no layout changes) ---------- */
+img {
+  max-width: 100%;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}

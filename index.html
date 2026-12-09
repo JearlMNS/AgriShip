@@ -1,53 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgriShip - Local Produce</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <h1>AgriShip</h1>
-    <nav>
-      <a href="index.html">Products</a>
-      <a href="sell.html">Sell</a>
-      <a href="profile.html">My Profile</a>
-    </nav>
-  </header>
-  <section class="hero">
-    <h2>Fresh from the farm, straight to you</h2>
-    <p>Browse local produce, chat with the grower, and sell your own harvest.</p>
-  </section>
-  <section id="nameSection" hidden>
-    <form id="nameForm">
-      <label for="nameInput">Your display name</label>
-      <input type="text" id="nameInput" maxlength="30">
-      <button type="submit">Save name</button>
-      <p id="nameError" role="alert"></p>
-    </form>
-  </section>
-  <p id="welcomeText"></p>
-  <main>
-    <h2 class="section-title">Fresh Produce</h2>
-    <section id="productGrid" aria-label="Product listings"></section>
-    <p id="emptyMessage" hidden>No products yet.</p>
-  </main>
-  <div id="productModal" class="modal" hidden>
-    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalName">
-      <button id="closeModal" class="modal-close" aria-label="Close">&times;</button>
-      <img id="modalImage" src="" alt="">
-      <h2 id="modalName"></h2>
-      <p id="modalPrice"></p>
-      <p id="modalStock"></p>
-      <p id="modalDescription"></p>
-      <p id="modalLocation"></p>
-      <p id="modalSeller"></p>
-      <button id="chatButton">Chat with seller</button>
-      <button id="modalDelete" class="delete-btn" hidden>Delete listing</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriShip - Local Produce</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="color.css" />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <header>
+      <h1>AgriShip</h1>
+      <nav>
+        <a href="index.html">Products</a>
+        <a href="sell.html">Sell</a>
+        <a href="profile.html">My Profile</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <h2>Fresh from the farm, straight to you</h2>
+      <p>
+        Browse local produce, chat with the grower, and sell your own harvest.
+      </p>
+    </section>
+    <section id="nameSection" hidden>
+      <form id="nameForm">
+        <label for="nameInput">Your display name</label>
+        <input type="text" id="nameInput" maxlength="30" />
+        <button type="submit">Save name</button>
+        <p id="nameError" role="alert"></p>
+      </form>
+    </section>
+    <p id="welcomeText"></p>
+    <main>
+      <h2 class="section-title">Fresh Produce</h2>
+      <section id="productGrid" aria-label="Product listings"></section>
+      <p id="emptyMessage" hidden>No products yet.</p>
+    </main>
+    <div id="productModal" class="modal" hidden>
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalName"
+      >
+        <button id="closeModal" class="modal-close" aria-label="Close">
+          &times;
+        </button>
+        <img id="modalImage" src="" alt="" />
+        <h2 id="modalName"></h2>
+        <p id="modalPrice"></p>
+        <p id="modalStock"></p>
+        <p id="modalDescription"></p>
+        <p id="modalLocation"></p>
+        <p id="modalSeller"></p>
+        <button id="chatButton">Chat with seller</button>
+        <button id="modalDelete" class="delete-btn" hidden>
+          Delete listing
+        </button>
+      </div>
     </div>
-  </div>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

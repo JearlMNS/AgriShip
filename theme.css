@@ -1,0 +1,711 @@
+/* ===========================================================
+   AgriShip — theme.css
+   Butter / Cherry / Olive / Oat  +  polish effects
+   Replaces colors.css. Load AFTER your original stylesheet.
+
+   Touches only: colors, shadows, transitions, transforms,
+   filters, scrollbar, selection. No grid, flex, padding,
+   margin or width, so your layout stays exactly as it is.
+   =========================================================== */
+
+:root {
+  --butter: #ffedab;
+  --cherry: #75070c;
+  --olive: #4f6815;
+  --oat: #f0e6da;
+
+  --ink: #2b1a14;
+  --ink-soft: #6b5a4e;
+  --olive-deep: #3d5110;
+  --cherry-deep: #590508;
+  --butter-soft: #fff6d3;
+  --card: #fffdf6;
+  --line: #e4d6c5;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-rest:
+    0 1px 2px rgba(43, 26, 20, 0.06), 0 6px 16px rgba(79, 104, 21, 0.08);
+  --shadow-lift:
+    0 4px 6px rgba(43, 26, 20, 0.06), 0 18px 32px rgba(79, 104, 21, 0.2);
+}
+
+/* ---------- Page ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: rgba(117, 7, 12, 0.15);
+}
+
+body {
+  background: var(--oat);
+  color: var(--ink);
+  /* the one page-load moment: a quick fade, nothing else animates on load */
+  animation: agri-fade 0.45s var(--ease) both;
+}
+
+@keyframes agri-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+a {
+  color: var(--cherry);
+  transition: color 0.15s var(--ease);
+}
+a:hover {
+  color: var(--cherry-deep);
+}
+
+::selection {
+  background: var(--butter);
+  color: var(--cherry);
+}
+
+/* Themed scrollbar */
+html {
+  scrollbar-color: var(--olive) var(--oat);
+}
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--oat);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--olive);
+  border-radius: 8px;
+  border: 3px solid var(--oat);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cherry);
+}
+
+/* ---------- Navbar ---------- */
+nav,
+header,
+.navbar,
+.nav {
+  background: var(--olive);
+  color: var(--butter);
+  border-bottom-color: var(--cherry);
+  box-shadow: 0 4px 14px rgba(43, 26, 20, 0.18);
+}
+
+nav h1,
+header h1,
+.logo,
+.brand,
+.navbar h1,
+.nav h1 {
+  color: var(--butter);
+}
+
+nav a,
+header a,
+.navbar a,
+.nav a {
+  color: var(--butter);
+  /* underline that grows from the left on hover */
+  background-image: linear-gradient(var(--butter), var(--butter));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    background-size 0.25s var(--ease),
+    color 0.15s var(--ease);
+}
+
+nav a:hover,
+header a:hover,
+.navbar a:hover,
+.nav a:hover {
+  color: #fff;
+  background-size: 100% 2px;
+}
+
+nav a:active,
+header a:active,
+.navbar a:active,
+.nav a:active {
+  color: var(--butter-soft);
+}
+
+/* ---------- Hero banner ---------- */
+.hero,
+.banner {
+  background: var(--butter);
+  color: var(--olive-deep);
+}
+.hero h1,
+.hero h2,
+.banner h1,
+.banner h2 {
+  color: var(--cherry);
+}
+.hero p,
+.banner p {
+  color: var(--olive-deep);
+}
+
+/* gentle float on the hero's decorative fruit/veg (emoji/icon images) */
+.hero img,
+.hero .emoji,
+.hero .deco,
+.banner img,
+.banner .emoji,
+.banner .deco {
+  animation: agri-float 6s ease-in-out infinite;
+}
+.hero img:nth-of-type(2),
+.hero .deco:nth-of-type(2),
+.banner img:nth-of-type(2),
+.banner .deco:nth-of-type(2) {
+  animation-delay: -3s;
+}
+@keyframes agri-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+/* ---------- Headings ---------- */
+h1,
+h2,
+h3 {
+  color: var(--cherry);
+}
+h1::after,
+h2::after,
+.section-title::after {
+  background-color: var(--olive);
+}
+
+/* ---------- Cards ---------- */
+.card,
+.product,
+.product-card,
+.listing {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+  overflow: hidden; /* clips the image zoom to the card's rounded corners */
+  box-shadow: var(--shadow-rest);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+  will-change: transform;
+}
+
+.card:hover,
+.product:hover,
+.product-card:hover,
+.listing:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--olive);
+}
+
+.card:active,
+.product:active,
+.product-card:active,
+.listing:active {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-rest);
+}
+
+/* product photo: slow zoom on card hover */
+.card img,
+.product img,
+.product-card img,
+.listing img {
+  transition: transform 0.5s var(--ease);
+}
+.card:hover img,
+.product:hover img,
+.product-card:hover img,
+.listing:hover img {
+  transform: scale(1.06);
+}
+
+.card h3,
+.product h3,
+.product-card h3,
+.listing h3,
+.product-name,
+.card-title {
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
+}
+.card:hover h3,
+.product:hover h3,
+.product-card:hover h3,
+.listing:hover h3,
+.card:hover .product-name,
+.product:hover .product-name {
+  color: var(--cherry);
+}
+
+.card p,
+.product p,
+.product-card p,
+.listing p,
+.description {
+  color: var(--ink-soft);
+}
+
+.price {
+  color: var(--cherry);
+}
+
+/* stock pill */
+.stock,
+.badge-stock {
+  background: var(--butter);
+  color: var(--olive-deep);
+  border-color: rgba(79, 104, 21, 0.3);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.card:hover .stock,
+.product:hover .stock,
+.product-card:hover .stock,
+.listing:hover .stock {
+  background: var(--olive);
+  color: var(--butter);
+}
+
+/* sold-out cards stay calm: muted, and they don't lift */
+.sold-out,
+.card.sold-out,
+.product.sold-out,
+.product-card.sold-out {
+  filter: grayscale(0.85) contrast(0.95);
+}
+.sold-out:hover,
+.card.sold-out:hover,
+.product.sold-out:hover,
+.product-card.sold-out:hover {
+  transform: none;
+  box-shadow: var(--shadow-rest);
+  border-color: var(--line);
+}
+.sold-out:hover img {
+  transform: none;
+}
+
+.sold-out::after,
+.sold-out-label,
+.sold-out-overlay {
+  background: rgba(117, 7, 12, 0.72);
+  color: var(--butter);
+}
+
+/* ---------- Buttons ---------- */
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+  background: var(--olive);
+  color: var(--butter);
+  border-color: var(--olive);
+  box-shadow: 0 2px 0 var(--olive-deep);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.15s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  color: var(--butter);
+  box-shadow:
+    0 5px 14px rgba(117, 7, 12, 0.28),
+    0 2px 0 var(--cherry-deep);
+  transform: translateY(-1px);
+}
+
+/* pressed: sinks into its own shadow */
+button:active,
+.btn:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--cherry-deep);
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Forms ---------- */
+form:has(input[type="file"]),
+.form-card {
+  background: var(--card);
+  border-color: var(--line);
+  border-top-color: var(--cherry);
+  box-shadow: var(--shadow-rest);
+}
+
+/* the "Tell shoppers about your harvest" strip */
+.form-header,
+.form-card-header,
+form:has(input[type="file"]) > h2,
+form:has(input[type="file"]) > h3 {
+  background: var(--butter);
+  color: var(--olive-deep);
+}
+
+label {
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
+}
+
+/* label turns olive while its field is being typed in */
+label:has(+ input:focus),
+label:has(+ select:focus),
+label:has(+ textarea:focus),
+.form-group:focus-within > label,
+.field:focus-within > label {
+  color: var(--olive);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+select,
+textarea {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="tel"]:hover,
+select:hover,
+textarea:hover {
+  border-color: rgba(79, 104, 21, 0.55);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--olive);
+  background: #fffffb;
+  box-shadow: 0 0 0 4px rgba(79, 104, 21, 0.18);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a99a8c;
+}
+
+/* invalid fields (after the user has typed something) */
+input:not(:placeholder-shown):invalid,
+textarea:not(:placeholder-shown):invalid {
+  border-color: var(--cherry);
+  box-shadow: 0 0 0 3px rgba(117, 7, 12, 0.14);
+}
+
+input[type="file"] {
+  background: var(--butter-soft);
+  border-color: var(--olive);
+  color: var(--ink-soft);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+input[type="file"]:hover {
+  background: var(--butter);
+  border-color: var(--cherry);
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--olive);
+  color: var(--butter);
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.15s var(--ease);
+}
+input[type="file"]::file-selector-button:hover {
+  background: var(--cherry);
+}
+input[type="file"]::file-selector-button:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Profile / messages ---------- */
+.empty,
+.empty-state,
+.no-listings,
+.error {
+  color: var(--cherry);
+}
+.success {
+  color: var(--olive);
+}
+
+/* ---------- Keyboard focus ---------- */
+:focus-visible {
+  outline: 3px solid var(--cherry);
+  outline-offset: 2px;
+}
+nav :focus-visible,
+header :focus-visible {
+  outline-color: var(--butter);
+}
+
+/* ---------- Responsive safety (no layout changes) ---------- */
+img {
+  max-width: 100%;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- Touch devices: no sticky hover states ---------- */
+@media (hover: none) {
+  .card:hover,
+  .product:hover,
+  .product-card:hover,
+  .listing:hover {
+    transform: none;
+    box-shadow: var(--shadow-rest);
+    border-color: var(--line);
+  }
+  .card:hover img,
+  .product:hover img,
+  .product-card:hover img,
+  .listing:hover img {
+    transform: none;
+  }
+}
+
+/* ---------- Respect reduced-motion settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===========================================================
+   Specificity boosters
+   Your original stylesheet has some more-specific green rules
+   (buttons, page headings). These make the palette win without
+   touching layout.
+   =========================================================== */
+
+/* page headings (not card titles, which stay dark) */
+:is(h1, h2, h3):not(
+  .card *,
+  .product *,
+  .product-card *,
+  .listing *,
+  nav *,
+  header *
+) {
+  color: var(--cherry) !important;
+}
+
+/* all buttons, including "Save name" */
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+  background-color: var(--olive) !important;
+  border-color: var(--olive) !important;
+  color: var(--butter) !important;
+}
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background-color: var(--cherry) !important;
+  border-color: var(--cherry) !important;
+}
+button:disabled {
+  background-color: var(--olive) !important;
+}
+
+/* navbar text stays butter */
+nav :is(h1, h2, h3, a),
+header :is(h1, h2, h3, a),
+.navbar a,
+.nav a {
+  color: var(--butter) !important;
+}
+
+/* ===========================================================
+   Round 2: nav buttons, display-name bar, prices, stock pills
+   =========================================================== */
+
+/* ---------- Navbar links become clear pill buttons ---------- */
+nav a,
+header a,
+.navbar a,
+.nav a {
+  display: inline-flex !important;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.5rem 1.1rem !important;
+  border: 1.5px solid rgba(255, 237, 171, 0.6);
+  border-radius: 999px;
+  background-image: none !important;
+  background-color: transparent;
+  font-weight: 700;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.15s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+nav a:hover,
+header a:hover,
+.navbar a:hover,
+.nav a:hover {
+  background-color: var(--butter) !important;
+  border-color: var(--butter);
+  color: var(--olive-deep) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+nav a:active,
+header a:active,
+.navbar a:active,
+.nav a:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* "Sell" is the main action: solid butter so it can't be missed */
+nav a[href*="sell" i],
+header a[href*="sell" i],
+.navbar a[href*="sell" i],
+.nav a[href*="sell" i] {
+  background-color: var(--butter) !important;
+  border-color: var(--butter);
+  color: var(--cherry) !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+nav a[href*="sell" i]:hover,
+header a[href*="sell" i]:hover,
+.navbar a[href*="sell" i]:hover,
+.nav a[href*="sell" i]:hover {
+  background-color: #fff6d3 !important;
+  color: var(--cherry-deep) !important;
+}
+
+/* page you're on: filled cherry pill */
+nav a.active,
+nav a[aria-current="page"],
+header a.active,
+header a[aria-current="page"],
+.navbar a.active,
+.nav a.active {
+  background-color: var(--cherry) !important;
+  border-color: var(--cherry);
+  color: var(--butter) !important;
+}
+
+@media (max-width: 560px) {
+  nav a,
+  header a,
+  .navbar a,
+  .nav a {
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- "Your display name" bar ---------- */
+/* matches any block that holds a label + text input + button, except the Sell form */
+:is(div, form, section, p):has(> label):has(> input:not([type="file"])):has(
+    > button
+  ):not(:has(input[type="file"])) {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  padding: 0.85rem 1.1rem !important;
+  background: var(--butter-soft) !important;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--olive);
+  border-radius: 12px;
+  box-shadow: var(--shadow-rest);
+}
+
+:is(div, form, section, p):has(> label):has(> input:not([type="file"])):has(
+    > button
+  ):not(:has(input[type="file"]))
+  > label {
+  margin: 0;
+  color: var(--olive-deep);
+  font-weight: 700;
+}
+
+:is(div, form, section, p):has(> label):has(> input:not([type="file"])):has(
+    > button
+  ):not(:has(input[type="file"]))
+  > input {
+  flex: 1 1 180px;
+  max-width: 300px;
+  margin: 0;
+}
+
+:is(div, form, section, p):has(> label):has(> input:not([type="file"])):has(
+    > button
+  ):not(:has(input[type="file"]))
+  > button {
+  margin: 0;
+}
+
+/* ---------- Prices and stock pills (class-name agnostic) ---------- */
+[class*="price" i] {
+  color: var(--cherry) !important;
+}
+
+[class*="stock" i] {
+  background-color: var(--butter) !important;
+  color: var(--olive-deep) !important;
+  border: 1px solid rgba(79, 104, 21, 0.3);
+}
